@@ -1,0 +1,60 @@
+{
+  "skill": "generate-readme",
+  "version": "1.0.0",
+  "prompts": [
+    {
+      "id": "eval-01",
+      "mode": "happy-path",
+      "description": "BUILD mode for a typical Node.js + Playwright project",
+      "prompt": "Generate a README.md for my project. The project is at C:/PROJECTS/DOJO/PW/udemy-intro/reskilling-playwright. It uses Playwright for end-to-end testing. Use flat badge style.",
+      "parameters": {
+        "project_root": "C:/PROJECTS/DOJO/PW/udemy-intro/reskilling-playwright",
+        "badge_style": "flat"
+      },
+      "expected_outputs": [
+        "README.md created at project_root",
+        "project_name matches package.json .name field",
+        "test_command extracted from package.json scripts",
+        "install_command is 'npm install' or 'pnpm install' based on lock file",
+        "Tech Stack table includes Playwright",
+        "Testing section has the actual test command"
+      ]
+    },
+    {
+      "id": "eval-02",
+      "mode": "repair",
+      "description": "REPAIR mode to fix an outdated installation section and add Docker info",
+      "prompt": "The installation section in my README is wrong — it says 'npm install' but we use pnpm. Also, we now have a docker-compose.yml so please add Docker usage to the usage section.",
+      "parameters": {
+        "project_root": "C:/PROJECTS/myapp",
+        "failure_feedback": "fix installation: re-detect package manager, the project uses pnpm not npm. add docker-compose usage to the usage section."
+      },
+      "expected_outputs": [
+        "installation section updated to use 'pnpm install'",
+        "usage section gains a Docker subsection",
+        "all other sections remain unchanged",
+        "_progress.json updated to COMPLETED",
+        "Quality gate passes (QG-6: docker-compose.yml link verified)"
+      ]
+    },
+    {
+      "id": "eval-03",
+      "mode": "edge-case",
+      "description": "Project with no package.json (Python FastAPI project with pyproject.toml and .env.example)",
+      "prompt": "Create a README for my Python API project at /home/user/projects/my-fastapi-app. It uses FastAPI and pytest. I want only these sections: overview, installation, usage, configuration, testing.",
+      "parameters": {
+        "project_root": "/home/user/projects/my-fastapi-app",
+        "sections": "project_overview,installation,usage,configuration,testing"
+      },
+      "expected_outputs": [
+        "manifest_type detected as 'python'",
+        "only 5 requested sections generated (not all 12)",
+        "install_command uses 'uv sync' or 'poetry install' or 'pip install -r requirements.txt' based on lock file",
+        "test_command is 'pytest'",
+        "configuration table populated from .env.example",
+        "framework detected as FastAPI",
+        "sections not in request (badges, features, tech_stack, etc.) absent from README"
+      ]
+    }
+  ]
+}

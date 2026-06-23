@@ -1,0 +1,3 @@
+- https://playwright.dev/docs/api/class-browsercontext
+- https://playwright.dev/mcp/configuration/options
+- https://playwright.dev/docs/test-assertions

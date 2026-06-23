@@ -1,0 +1,22 @@
+{
+  "skill": "generate-readme",
+  "session_id": "readme-gen-2025-06-23",
+  "status": "COMPLETED",
+  "started_at": "2025-06-23T10:00:00Z",
+  "completed_at": "2025-06-23T10:15:00Z",
+  "skeleton_written": true,
+  "sections": {
+    "project_overview": "complete",
+    "badges": "complete",
+    "tech_stack": "complete",
+    "features": "complete",
+    "prerequisites": "complete",
+    "installation": "complete",
+    "usage": "complete",
+    "configuration": "complete",
+    "testing": "complete",
+    "project_structure": "complete",
+    "contributing": "complete",
+    "license": "complete"
+  }
+}
